@@ -18,6 +18,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
+  DialogDescription,
 } from "@/components/ui/dialog";
 import {
   Select,
@@ -73,6 +74,9 @@ export default function Projects() {
     queryKey: ["/api/projects"],
     enabled: !!user,
     retry: false,
+    onSuccess: (data) => {
+      console.log("Projects data fetched on frontend:", data);
+    },
   });
 
   // Search projects
@@ -95,6 +99,13 @@ export default function Projects() {
       ownerId: user?.id || "",
     },
   });
+
+  // Add this useEffect to update ownerId when user is available
+  useEffect(() => {
+    if (user?.id) {
+      form.setValue("ownerId", user.id);
+    }
+  }, [user?.id, form]);
 
   // Create project mutation
   const createProjectMutation = useMutation({
@@ -206,9 +217,15 @@ export default function Projects() {
                 Create Project
               </Button>
             </DialogTrigger>
-            <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+            <DialogContent 
+              className="max-w-2xl max-h-[90vh] overflow-y-auto"
+              aria-describedby="create-project-description" // Added for accessibility
+            >
               <DialogHeader>
-                <DialogTitle>Create New Project</DialogTitle>
+                <DialogTitle id="create-project-title">Create New Project</DialogTitle>
+                <DialogDescription id="create-project-description">
+                  Fill in the form below to create a new project.
+                </DialogDescription>
               </DialogHeader>
               
               <Form {...form}>
@@ -279,7 +296,7 @@ export default function Projects() {
                       name="imageUrl"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Image URL</FormLabel>
+                          <FormLabel>Image URL (Optional)</FormLabel>
                           <FormControl>
                             <Input placeholder="https://example.com/image.jpg" {...field} />
                           </FormControl>
@@ -295,7 +312,7 @@ export default function Projects() {
                       name="githubUrl"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>GitHub URL</FormLabel>
+                          <FormLabel>GitHub URL (Optional)</FormLabel>
                           <FormControl>
                             <Input placeholder="https://github.com/username/repo" {...field} />
                           </FormControl>
@@ -309,7 +326,7 @@ export default function Projects() {
                       name="liveUrl"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Live Demo URL</FormLabel>
+                          <FormLabel>Live Demo URL (Optional)</FormLabel>
                           <FormControl>
                             <Input placeholder="https://yourproject.com" {...field} />
                           </FormControl>

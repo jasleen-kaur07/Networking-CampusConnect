@@ -154,7 +154,7 @@ export default function Home() {
           <div className="gradient-hero rounded-2xl p-8 md:p-12 text-white">
             <div className="max-w-3xl">
               <h1 className="text-4xl md:text-5xl font-bold mb-4">
-                Welcome back, {user.firstName}! 👋
+                Welcome back, {user.firstName || ''}! 👋
               </h1>
               <p className="text-xl text-blue-100 mb-6">
                 Ready to connect, collaborate, and showcase your amazing projects?
@@ -168,7 +168,7 @@ export default function Home() {
                 <Link href="/study-groups">
                   <Button 
                     variant="outline"
-                    className="border-2 border-white text-white hover:bg-white/10 font-semibold"
+                    className="border-2 border-white text-blue-200 hover:bg-white/10 font-semibold"
                   >
                     Join Study Group
                   </Button>

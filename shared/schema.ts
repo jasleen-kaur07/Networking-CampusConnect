@@ -36,6 +36,8 @@ export const users = pgTable("users", {
   bio: text("bio"),
   skills: text("skills").array(),
   location: varchar("location"),
+  interests: text("interests").array(),
+  experience: text("experience"),
   isSubscribed: boolean("is_subscribed").default(false),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
@@ -210,11 +212,7 @@ export const projectCommentsRelations = relations(projectComments, ({ one }) => 
 }));
 
 // Insert schemas
-export const insertUserSchema = createInsertSchema(users).omit({
-  id: true,
-  createdAt: true,
-  updatedAt: true,
-});
+export const insertUserSchema = createInsertSchema(users);
 
 export const insertProjectSchema = createInsertSchema(projects).omit({
   id: true,
@@ -243,7 +241,7 @@ export const insertProjectCommentSchema = createInsertSchema(projectComments).om
 // Types
 export type UpsertUser = typeof users.$inferInsert;
 export type User = typeof users.$inferSelect;
-export type Project = typeof projects.$inferSelect;
+export type Project = typeof projects.$inferSelect & { owner: Pick<User, "id" | "firstName" | "lastName" | "profileImageUrl"> };
 export type InsertProject = z.infer<typeof insertProjectSchema>;
 export type StudyGroup = typeof studyGroups.$inferSelect;
 export type InsertStudyGroup = z.infer<typeof insertStudyGroupSchema>;

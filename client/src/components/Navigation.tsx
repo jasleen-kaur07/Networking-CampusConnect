@@ -4,10 +4,18 @@ import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { Search, Bell, Menu, X } from "lucide-react";
 
 export function Navigation() {
-  const { user, isAuthenticated } = useAuth();
+  const { user, isAuthenticated, signOut } = useAuth();
   const [location] = useLocation();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -28,6 +36,16 @@ export function Navigation() {
     if (searchQuery.trim()) {
       // Implement search functionality
       console.log("Searching for:", searchQuery);
+    }
+  };
+
+  const handleLogout = async () => {
+    try {
+      await signOut();
+      // Redirect to landing page after logout
+      window.location.href = "/";
+    } catch (error) {
+      console.error("Logout failed:", error);
     }
   };
 
@@ -86,27 +104,32 @@ export function Navigation() {
                 <span className="absolute top-0 right-0 block h-3 w-3 bg-red-500 rounded-full ring-2 ring-white" />
               </Button>
 
-              {/* Profile */}
-              <div className="flex items-center space-x-2">
-                <Avatar className="h-8 w-8">
-                  <AvatarImage src={user.profileImageUrl || ""} alt={`${user.firstName} ${user.lastName}`} />
-                  <AvatarFallback>
-                    {user.firstName?.[0]}{user.lastName?.[0]}
-                  </AvatarFallback>
-                </Avatar>
-                <Link href="/profile">
-                  <span className="text-sm font-medium text-gray-700 hover:text-gray-900 cursor-pointer">
-                    {user.firstName} {user.lastName}
-                  </span>
-                </Link>
+              {/* Logout Button (Desktop) */}
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={handleLogout}
+              >
+                Logout
+              </Button>
+
+              {/* Profile Direct Link (Desktop) */}
+              <Link href="/profile">
                 <Button
                   variant="ghost"
-                  size="sm"
-                  onClick={() => window.location.href = "/api/logout"}
+                  className="relative h-8 w-8 rounded-full"
                 >
-                  Logout
+                  <Avatar className="h-8 w-8">
+                    <AvatarImage
+                      src={user.profileImageUrl || ""}
+                      alt={`${user.firstName} ${user.lastName}`}
+                    />
+                    <AvatarFallback>
+                      {user.firstName?.[0]}
+                    </AvatarFallback>
+                  </Avatar>
                 </Button>
-              </div>
+              </Link>
             </div>
           </div>
 
@@ -165,7 +188,7 @@ export function Navigation() {
                   <Button
                     variant="ghost"
                     className="w-full justify-start"
-                    onClick={() => window.location.href = "/api/logout"}
+                    onClick={handleLogout}
                   >
                     Logout
                   </Button>

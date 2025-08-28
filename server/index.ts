@@ -1,5 +1,6 @@
 import express, { type Request, Response, NextFunction } from "express";
-import { registerRoutes } from "./routes";
+console.log("Server index.ts is running!"); // Added diagnostic log
+import { registerRoutes } from "./routes"; // Changed from routes-simple
 import { setupVite, serveStatic, log } from "./vite";
 
 const app = express();
@@ -56,16 +57,16 @@ app.use((req, res, next) => {
     serveStatic(app);
   }
 
-  // ALWAYS serve the app on the port specified in the environment variable PORT
-  // Other ports are firewalled. Default to 5000 if not specified.
-  // this serves both the API and the client.
-  // It is the only port that is not firewalled.
-  const port = parseInt(process.env.PORT || '5000', 10);
+  // Use port 0 to let the OS assign an available port automatically
+  const port = parseInt(process.env.PORT || '0', 10);
   server.listen({
     port,
-    host: "0.0.0.0",
-    reusePort: true,
+    host: "localhost",
   }, () => {
-    log(`serving on port ${port}`);
+    const actualPort = (server.address() as any).port;
+    log(`🚀 CampusLink server is running!`);
+    log(`📱 Frontend: http://localhost:${actualPort}`);
+    log(`🔌 API: http://localhost:${actualPort}/api/health`);
+    log(`🌐 Open your browser and navigate to: http://localhost:${actualPort}`);
   });
 })();

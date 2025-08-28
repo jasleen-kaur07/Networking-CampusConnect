@@ -18,6 +18,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
+  DialogDescription, // Added for accessibility
 } from "@/components/ui/dialog";
 import {
   Select,
@@ -187,9 +188,15 @@ export default function StudyGroups() {
                 Create Study Group
               </Button>
             </DialogTrigger>
-            <DialogContent className="max-w-2xl">
+            <DialogContent 
+              className="max-w-2xl"
+              aria-describedby="create-study-group-description" // Added for accessibility
+            >
               <DialogHeader>
-                <DialogTitle>Create New Study Group</DialogTitle>
+                <DialogTitle id="create-study-group-title">Create New Study Group</DialogTitle>
+                <DialogDescription id="create-study-group-description">
+                  Fill in the form below to create a new study group.
+                </DialogDescription>
               </DialogHeader>
               
               <Form {...form}>

@@ -23,6 +23,7 @@ import {
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc, and, or, ilike, count } from "drizzle-orm";
+import { sql } from "drizzle-orm";
 
 export interface IStorage {
   // User operations (mandatory for Replit Auth)
@@ -104,11 +105,13 @@ export class DatabaseStorage implements IStorage {
   }
 
   async updateUserProfile(id: string, updates: Partial<User>): Promise<User> {
+    console.log("updateUserProfile - User ID:", id, "Updates:", updates); // Added log
     const [user] = await db
       .update(users)
       .set({ ...updates, updatedAt: new Date() })
       .where(eq(users.id, id))
       .returning();
+    console.log("updateUserProfile - Database update result:", user); // Added log
     return user;
   }
 
@@ -129,13 +132,39 @@ export class DatabaseStorage implements IStorage {
 
   // Project operations
   async getProjects(limit = 10, featured = false): Promise<Project[]> {
-    let query = db.select().from(projects).orderBy(desc(projects.createdAt));
-    
+    let query = db
+      .select({
+        id: projects.id,
+        title: projects.title,
+        description: projects.description,
+        category: projects.category,
+        imageUrl: projects.imageUrl,
+        githubUrl: projects.githubUrl,
+        liveUrl: projects.liveUrl,
+        technologies: projects.technologies,
+        likes: projects.likes,
+        featured: projects.featured,
+        createdAt: projects.createdAt,
+        updatedAt: projects.updatedAt,
+        ownerId: projects.ownerId,
+        owner: {
+          id: users.id,
+          firstName: users.firstName,
+          lastName: users.lastName,
+          profileImageUrl: users.profileImageUrl,
+        },
+      })
+      .from(projects)
+      .leftJoin(users, eq(projects.ownerId, users.id))
+      .orderBy(desc(projects.createdAt));
+
     if (featured) {
       query = query.where(eq(projects.featured, true));
     }
-    
-    return await query.limit(limit);
+
+    const result = await query.limit(limit);
+    console.log("getProjects - Database query result:", result); // Added log
+    return result;
   }
 
   async getProject(id: string): Promise<Project | undefined> {

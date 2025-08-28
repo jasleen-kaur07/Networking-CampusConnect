@@ -7,18 +7,7 @@ import { Heart, MessageCircle, ExternalLink, Github } from "lucide-react";
 import type { Project } from "@shared/schema";
 
 interface ProjectCardProps {
-  project: Project & {
-    owner?: {
-      firstName: string;
-      lastName: string;
-      profileImageUrl?: string;
-    };
-    members?: Array<{
-      firstName: string;
-      lastName: string;
-      profileImageUrl?: string;
-    }>;
-  };
+  project: Project;
   onLike?: (projectId: string) => void;
 }
 
@@ -70,29 +59,23 @@ export function ProjectCard({ project, onLike }: ProjectCardProps) {
           </div>
         )}
 
-        {/* Team members */}
-        {project.members && project.members.length > 0 && (
-          <div className="flex items-center space-x-2 mb-4">
-            <div className="flex -space-x-2">
-              {project.members.slice(0, 3).map((member, index) => (
-                <Avatar key={index} className="h-6 w-6 border-2 border-white">
-                  <AvatarImage src={member.profileImageUrl} />
-                  <AvatarFallback className="text-xs">
-                    {member.firstName[0]}{member.lastName[0]}
-                  </AvatarFallback>
-                </Avatar>
-              ))}
-            </div>
-            {project.members.length > 3 && (
-              <span className="text-xs text-gray-500">
-                +{project.members.length - 3} more
-              </span>
-            )}
+        {/* Project Owner */}
+        {project.owner && (
+          <div className="flex items-center mt-4 mb-4">
+            <Avatar className="h-8 w-8">
+              <AvatarImage src={project.owner.profileImageUrl || ""} />
+              <AvatarFallback className="text-sm">
+                {project.owner.firstName?.[0]}{project.owner.lastName?.[0]}
+              </AvatarFallback>
+            </Avatar>
+            <span className="ml-2 text-sm font-medium text-gray-800">
+              {project.owner.firstName} {project.owner.lastName}
+            </span>
           </div>
         )}
-
+       
         {/* Actions */}
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between pt-4 border-t border-gray-100">
           <div className="flex items-center space-x-4 text-sm text-gray-500">
             <button
               onClick={handleLike}

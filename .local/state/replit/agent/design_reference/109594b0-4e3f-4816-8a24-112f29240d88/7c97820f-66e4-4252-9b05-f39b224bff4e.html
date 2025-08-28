@@ -1,0 +1,725 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Connect - Connect, Learn, Grow Together</title>
+    <meta name="description" content="Campus Connect - The ultimate platform for college students to connect, collaborate on projects, form study groups, and showcase their achievements.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/heroicons@2.0.18/24/outline/index.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                        },
+                        secondary: {
+                            50: '#f0fdf4',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                        },
+                        accent: {
+                            500: '#8b5cf6',
+                            600: '#7c3aed',
+                            700: '#6d28d9',
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- @COMPONENT: Navigation [responsive navigation with auth state] -->
+    <nav class="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <span class="text-2xl font-bold text-primary-600">Campus Connect</span>
+                    </div>
+                    <div class="hidden md:block ml-10">
+                        <div class="flex items-baseline space-x-4">
+                            <a href="#home" class="text-primary-600 hover:text-primary-700 px-3 py-2 rounded-md text-sm font-medium border-b-2 border-primary-600">Home</a>
+                            <a href="#projects" class="text-gray-600 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium">Projects</a>
+                            <a href="#groups" class="text-gray-600 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium">Study Groups</a>
+                            <a href="#network" class="text-gray-600 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium">Network</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hidden md:block">
+                    <div class="ml-4 flex items-center md:ml-6 space-x-3">
+                        <div class="relative">
+                            <input type="text" placeholder="Search students, projects..." class="w-64 pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                                </svg>
+                            </div>
+                        </div>
+                        
+                        <!-- Notifications -->
+                        <button class="relative p-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-lg">
+                            <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-3.5-3.5a1.5 1.5 0 0 1-.44-1.06V8a6 6 0 1 0-12 0v4.94c0 .4-.16.78-.44 1.06L0 17h5m10 0v1a3 3 0 1 1-6 0v-1m6 0H9"></path>
+                            </svg>
+                            <span class="absolute top-0 right-0 block h-3 w-3 bg-red-500 rounded-full ring-2 ring-white"></span>
+                        </button>
+                        
+                        <!-- Profile Dropdown -->
+                        <div class="relative">
+                            <button class="flex items-center space-x-2 p-2 rounded-lg hover:bg-gray-100" data-implementation="Should show dropdown menu on click">
+                                <!-- Student profile image placeholder -->
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150" alt="Profile" class="h-8 w-8 rounded-full object-cover">
+                                <span class="text-sm font-medium text-gray-700" data-bind="user.name">Alex Chen</span>
+                                <svg class="h-4 w-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button class="inline-flex items-center justify-center p-2 rounded-md text-gray-600 hover:text-gray-900 hover:bg-gray-100">
+                        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- @END_COMPONENT: Navigation -->
+
+    <!-- @COMPONENT: MainContent [home page with featured content and dashboard] -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Hero Section -->
+        <section id="home" class="mb-12">
+            <div class="bg-gradient-to-r from-primary-600 to-accent-600 rounded-2xl p-8 md:p-12 text-white">
+                <div class="max-w-3xl">
+                    <h1 class="text-4xl md:text-5xl font-bold mb-4">Welcome back, Alex! 👋</h1>
+                    <p class="text-xl text-primary-50 mb-6">Ready to connect, collaborate, and showcase your amazing projects?</p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button class="bg-white text-primary-600 px-6 py-3 rounded-lg font-semibold hover:bg-gray-50 transition duration-200" data-event="click:navigateToProjects">
+                            Start New Project
+                        </button>
+                        <button class="border-2 border-white text-white px-6 py-3 rounded-lg font-semibold hover:bg-white/10 transition duration-200" data-event="click:navigateToGroups">
+                            Join Study Group
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Stats -->
+        <section class="mb-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                    <div class="flex items-center">
+                        <div class="p-3 bg-primary-50 rounded-lg">
+                            <svg class="h-6 w-6 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                            </svg>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-2xl font-bold text-gray-900" data-bind="stats.projects">12</p>
+                            <p class="text-sm text-gray-600">Active Projects</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                    <div class="flex items-center">
+                        <div class="p-3 bg-secondary-50 rounded-lg">
+                            <svg class="h-6 w-6 text-secondary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                            </svg>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-2xl font-bold text-gray-900" data-bind="stats.groups">5</p>
+                            <p class="text-sm text-gray-600">Study Groups</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                    <div class="flex items-center">
+                        <div class="p-3 bg-accent-50 rounded-lg">
+                            <svg class="h-6 w-6 text-accent-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path>
+                            </svg>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-2xl font-bold text-gray-900" data-bind="stats.badges">8</p>
+                            <p class="text-sm text-gray-600">Badges Earned</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                    <div class="flex items-center">
+                        <div class="p-3 bg-yellow-50 rounded-lg">
+                            <svg class="h-6 w-6 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-2xl font-bold text-gray-900" data-bind="stats.connections">156</p>
+                            <p class="text-sm text-gray-600">Connections</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Content Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Left Column: Projects & Groups -->
+            <div class="lg:col-span-2 space-y-8">
+                <!-- Featured Projects -->
+                <section id="projects">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-2xl font-bold text-gray-900">Featured Projects</h2>
+                        <button class="text-primary-600 hover:text-primary-700 font-medium text-sm" data-event="click:viewAllProjects">
+                            View All →
+                        </button>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- @MAP: featuredProjects.map(project => ( -->
+                        <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-shadow duration-200" data-mock="true">
+                            <!-- Machine learning project visualization -->
+                            <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=300" alt="AI Healthcare Project" class="w-full h-48 object-cover">
+                            <div class="p-6">
+                                <div class="flex items-start justify-between mb-3">
+                                    <h3 class="text-lg font-semibold text-gray-900" data-bind="project.title">AI Healthcare Diagnosis</h3>
+                                    <span class="bg-secondary-50 text-secondary-700 px-2 py-1 rounded-full text-xs font-medium">ML</span>
+                                </div>
+                                <p class="text-gray-600 text-sm mb-4" data-bind="project.description">Machine learning model for early disease detection using medical imaging...</p>
+                                <div class="flex items-center space-x-2 mb-4">
+                                    <div class="flex -space-x-2">
+                                        <!-- Team member avatars -->
+                                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150" alt="Team member" class="h-6 w-6 rounded-full border-2 border-white">
+                                        <img src="https://pixabay.com/get/g041bf0e375dfdda4b47410798d0d1f16012688e79f426abe1bf2a934432480a31cd2e1f2d8f58569a516f47f101cf96f582b3eddb4b0595987bcf32640e6ba34_1280.jpg" alt="Team member" class="h-6 w-6 rounded-full border-2 border-white">
+                                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150" alt="Team member" class="h-6 w-6 rounded-full border-2 border-white">
+                                    </div>
+                                    <span class="text-xs text-gray-500">+2 more</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center space-x-4 text-sm text-gray-500">
+                                        <span class="flex items-center">
+                                            <svg class="h-4 w-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                                            </svg>
+                                            <span data-bind="project.likes">24</span>
+                                        </span>
+                                        <span class="flex items-center">
+                                            <svg class="h-4 w-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+                                            </svg>
+                                            <span data-bind="project.comments">7</span>
+                                        </span>
+                                    </div>
+                                    <button class="text-primary-600 hover:text-primary-700 text-sm font-medium" data-event="click:viewProject" data-bind="project.id">
+                                        View Project
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-shadow duration-200" data-mock="true">
+                            <!-- Sustainable campus mobile app interface -->
+                            <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=300" alt="Sustainable Campus App" class="w-full h-48 object-cover">
+                            <div class="p-6">
+                                <div class="flex items-start justify-between mb-3">
+                                    <h3 class="text-lg font-semibold text-gray-900" data-bind="project.title">Sustainable Campus App</h3>
+                                    <span class="bg-primary-50 text-primary-700 px-2 py-1 rounded-full text-xs font-medium">Mobile</span>
+                                </div>
+                                <p class="text-gray-600 text-sm mb-4" data-bind="project.description">React Native app helping students track and reduce their carbon footprint on campus...</p>
+                                <div class="flex items-center space-x-2 mb-4">
+                                    <div class="flex -space-x-2">
+                                        <img src="https://pixabay.com/get/g8ebb0a72b2025c2ecaecde7bf1790e9277c18e54d1ed4dc63cc9d31e916a582e07f844b2a4fb8844a9e0733ef24dc7aae7c0019a7ae65dd38f4c8b6b714d1274_1280.jpg" alt="Team member" class="h-6 w-6 rounded-full border-2 border-white">
+                                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150" alt="Team member" class="h-6 w-6 rounded-full border-2 border-white">
+                                    </div>
+                                    <span class="text-xs text-gray-500">2 members</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center space-x-4 text-sm text-gray-500">
+                                        <span class="flex items-center">
+                                            <svg class="h-4 w-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                                            </svg>
+                                            <span data-bind="project.likes">18</span>
+                                        </span>
+                                        <span class="flex items-center">
+                                            <svg class="h-4 w-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+                                            </svg>
+                                            <span data-bind="project.comments">5</span>
+                                        </span>
+                                    </div>
+                                    <button class="text-primary-600 hover:text-primary-700 text-sm font-medium" data-event="click:viewProject">
+                                        View Project
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- @END_MAP )) -->
+                    </div>
+                </section>
+
+                <!-- Study Groups -->
+                <section id="groups">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-2xl font-bold text-gray-900">Active Study Groups</h2>
+                        <button class="text-primary-600 hover:text-primary-700 font-medium text-sm" data-event="click:viewAllGroups">
+                            View All →
+                        </button>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <!-- @MAP: studyGroups.map(group => ( -->
+                        <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-200 hover:shadow-md transition-shadow duration-200" data-mock="true">
+                            <div class="flex items-start justify-between">
+                                <div class="flex-1">
+                                    <div class="flex items-center mb-2">
+                                        <h3 class="text-lg font-semibold text-gray-900 mr-3" data-bind="group.name">Data Structures & Algorithms</h3>
+                                        <span class="bg-accent-50 text-accent-700 px-2 py-1 rounded-full text-xs font-medium">Computer Science</span>
+                                    </div>
+                                    <p class="text-gray-600 text-sm mb-3" data-bind="group.description">Weekly meetups to solve coding problems and prepare for technical interviews. Currently working through LeetCode medium problems.</p>
+                                    <div class="flex items-center space-x-4 text-sm text-gray-500">
+                                        <span class="flex items-center">
+                                            <svg class="h-4 w-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                                            </svg>
+                                            <span data-bind="group.members">12 members</span>
+                                        </span>
+                                        <span class="flex items-center">
+                                            <svg class="h-4 w-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                            </svg>
+                                            <span data-bind="group.schedule">Wed 7PM</span>
+                                        </span>
+                                        <span class="flex items-center">
+                                            <svg class="h-4 w-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                            </svg>
+                                            <span data-bind="group.location">Library Room 204</span>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-2 ml-4">
+                                    <div class="flex -space-x-2">
+                                        <!-- Group member avatars -->
+                                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150" alt="Member" class="h-8 w-8 rounded-full border-2 border-white">
+                                        <img src="https://pixabay.com/get/g814555e4a369ec93999c661928e2913ebd17a76dcb16e33d2c33150ca430bb285f37edc3f997791a5415c1f8aa6d3b4593433a042f744dce715fb73594a5120a_1280.jpg" alt="Member" class="h-8 w-8 rounded-full border-2 border-white">
+                                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150" alt="Member" class="h-8 w-8 rounded-full border-2 border-white">
+                                    </div>
+                                    <button class="ml-3 bg-primary-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-primary-700 transition duration-200" data-event="click:joinGroup">
+                                        Join Group
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-200 hover:shadow-md transition-shadow duration-200" data-mock="true">
+                            <div class="flex items-start justify-between">
+                                <div class="flex-1">
+                                    <div class="flex items-center mb-2">
+                                        <h3 class="text-lg font-semibold text-gray-900 mr-3" data-bind="group.name">Advanced Machine Learning</h3>
+                                        <span class="bg-secondary-50 text-secondary-700 px-2 py-1 rounded-full text-xs font-medium">AI/ML</span>
+                                    </div>
+                                    <p class="text-gray-600 text-sm mb-3" data-bind="group.description">Deep dive into neural networks, transformers, and cutting-edge ML research. Perfect for students pursuing AI careers.</p>
+                                    <div class="flex items-center space-x-4 text-sm text-gray-500">
+                                        <span class="flex items-center">
+                                            <svg class="h-4 w-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                                            </svg>
+                                            <span data-bind="group.members">8 members</span>
+                                        </span>
+                                        <span class="flex items-center">
+                                            <svg class="h-4 w-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                            </svg>
+                                            <span data-bind="group.schedule">Fri 6PM</span>
+                                        </span>
+                                        <span class="flex items-center">
+                                            <svg class="h-4 w-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                            </svg>
+                                            <span data-bind="group.location">Online</span>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-2 ml-4">
+                                    <div class="flex -space-x-2">
+                                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150" alt="Member" class="h-8 w-8 rounded-full border-2 border-white">
+                                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150" alt="Member" class="h-8 w-8 rounded-full border-2 border-white">
+                                    </div>
+                                    <button class="ml-3 bg-secondary-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-secondary-700 transition duration-200" data-event="click:joinGroup">
+                                        Join Group
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- @END_MAP )) -->
+                    </div>
+                </section>
+            </div>
+
+            <!-- Right Column: Activity & Chat -->
+            <div class="space-y-8">
+                <!-- Recent Activity -->
+                <section>
+                    <h2 class="text-xl font-bold text-gray-900 mb-6">Recent Activity</h2>
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200">
+                        <div class="p-6 space-y-4">
+                            <!-- @MAP: recentActivity.map(activity => ( -->
+                            <div class="flex items-start space-x-3" data-mock="true">
+                                <!-- Student activity avatar -->
+                                <img src="https://pixabay.com/get/g8481acdc55eb2963fc23dbb724aa6dc15c0849f4aeea1eaabb6f4c6826c927994f367ec19fa7b6a6a8dc3ca3fa7c9657606a0f878081cbd3e1d41fa474e6a85b_1280.jpg" alt="Sarah" class="h-10 w-10 rounded-full">
+                                <div class="flex-1 min-w-0">
+                                    <p class="text-sm text-gray-900">
+                                        <span class="font-medium" data-bind="activity.user">Sarah Kim</span> 
+                                        <span data-bind="activity.action">uploaded a new project</span>
+                                        <span class="font-medium text-primary-600" data-bind="activity.target">"Smart Campus Navigation"</span>
+                                    </p>
+                                    <p class="text-xs text-gray-500" data-bind="activity.time">2 hours ago</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-3" data-mock="true">
+                                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150" alt="Mike" class="h-10 w-10 rounded-full">
+                                <div class="flex-1 min-w-0">
+                                    <p class="text-sm text-gray-900">
+                                        <span class="font-medium" data-bind="activity.user">Mike Johnson</span> 
+                                        <span data-bind="activity.action">joined the study group</span>
+                                        <span class="font-medium text-secondary-600" data-bind="activity.target">"Organic Chemistry Lab"</span>
+                                    </p>
+                                    <p class="text-xs text-gray-500" data-bind="activity.time">4 hours ago</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-3" data-mock="true">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150" alt="Alex" class="h-10 w-10 rounded-full">
+                                <div class="flex-1 min-w-0">
+                                    <p class="text-sm text-gray-900">
+                                        <span class="font-medium" data-bind="activity.user">You</span> 
+                                        <span data-bind="activity.action">earned a new badge</span>
+                                        <span class="font-medium text-accent-600" data-bind="activity.target">"Code Collaborator"</span>
+                                    </p>
+                                    <p class="text-xs text-gray-500" data-bind="activity.time">1 day ago</p>
+                                </div>
+                            </div>
+                            <!-- @END_MAP )) -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Quick Chat -->
+                <section>
+                    <h2 class="text-xl font-bold text-gray-900 mb-6">Messages</h2>
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200">
+                        <div class="border-b border-gray-200 p-4">
+                            <div class="flex items-center space-x-3">
+                                <div class="relative">
+                                    <img src="https://pixabay.com/get/ga4738d8b085de5dcb3b43e73bbbcabfd104715329dc22fe54c067f2b074e9591ee34f9aa4f71c357e5462075e58722a05c6a34970a55aca2ee3d316ea37a40af_1280.jpg" alt="Sarah" class="h-10 w-10 rounded-full">
+                                    <span class="absolute bottom-0 right-0 h-3 w-3 bg-secondary-500 rounded-full border-2 border-white"></span>
+                                </div>
+                                <div>
+                                    <h3 class="font-medium text-gray-900" data-bind="chat.participant">Sarah Kim</h3>
+                                    <p class="text-sm text-gray-500">CS Study Group</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="p-4 h-64 overflow-y-auto space-y-3" data-implementation="Should implement real-time chat with websockets">
+                            <!-- @FUNCTIONALITY: This chat interface should implement real-time messaging -->
+                            <div class="flex items-end space-x-2" data-mock="true">
+                                <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150" alt="Sarah" class="h-6 w-6 rounded-full">
+                                <div class="bg-gray-100 rounded-lg px-3 py-2 max-w-xs">
+                                    <p class="text-sm text-gray-900" data-bind="message.content">Hey! Are you ready for tomorrow's algorithm practice session?</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-end justify-end space-x-2" data-mock="true">
+                                <div class="bg-primary-600 text-white rounded-lg px-3 py-2 max-w-xs">
+                                    <p class="text-sm" data-bind="message.content">Absolutely! I've been working through the dynamic programming problems. Should be fun!</p>
+                                </div>
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150" alt="You" class="h-6 w-6 rounded-full">
+                            </div>
+                            
+                            <div class="flex items-end space-x-2" data-mock="true">
+                                <img src="https://pixabay.com/get/g819cfacad3087a43062d13739fa252dfc59f0b0a295ec76c9bb1949cc98b0cdccc0c0c40a2bcd55769dbf4052cb4b7168fdb67dca6221618c57f357a802c2f97_1280.jpg" alt="Sarah" class="h-6 w-6 rounded-full">
+                                <div class="bg-gray-100 rounded-lg px-3 py-2 max-w-xs">
+                                    <p class="text-sm text-gray-900" data-bind="message.content">Perfect! I found some great practice problems on binary trees too 🌳</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="border-t border-gray-200 p-4">
+                            <div class="flex items-center space-x-2">
+                                <input type="text" placeholder="Type a message..." class="flex-1 border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-primary-500 focus:border-transparent" data-implementation="Should handle message input">
+                                <button class="bg-primary-600 text-white p-2 rounded-lg hover:bg-primary-700 transition duration-200" data-event="click:sendMessage">
+                                    <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Achievements & Badges -->
+                <section>
+                    <h2 class="text-xl font-bold text-gray-900 mb-6">Recent Achievements</h2>
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                        <div class="space-y-4">
+                            <!-- @MAP: recentBadges.map(badge => ( -->
+                            <div class="flex items-center space-x-3" data-mock="true">
+                                <div class="h-12 w-12 bg-gradient-to-br from-accent-400 to-accent-600 rounded-full flex items-center justify-center">
+                                    <svg class="h-6 w-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="font-medium text-gray-900" data-bind="badge.name">Code Collaborator</h3>
+                                    <p class="text-sm text-gray-500" data-bind="badge.description">Contributed to 5 projects</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center space-x-3" data-mock="true">
+                                <div class="h-12 w-12 bg-gradient-to-br from-secondary-400 to-secondary-600 rounded-full flex items-center justify-center">
+                                    <svg class="h-6 w-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="font-medium text-gray-900" data-bind="badge.name">Study Group Leader</h3>
+                                    <p class="text-sm text-gray-500" data-bind="badge.description">Led 3 successful study sessions</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center space-x-3" data-mock="true">
+                                <div class="h-12 w-12 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-full flex items-center justify-center">
+                                    <svg class="h-6 w-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="font-medium text-gray-900" data-bind="badge.name">Early Adopter</h3>
+                                    <p class="text-sm text-gray-500" data-bind="badge.description">Joined Campus Connect beta</p>
+                                </div>
+                            </div>
+                            <!-- @END_MAP )) -->
+                        </div>
+                        
+                        <button class="w-full mt-4 text-primary-600 hover:text-primary-700 text-sm font-medium py-2" data-event="click:viewAllBadges">
+                            View All Badges →
+                        </button>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- Profile Section -->
+        <section class="mt-12 bg-white rounded-xl shadow-sm border border-gray-200 p-8">
+            <div class="flex items-start space-x-6">
+                <div class="flex-shrink-0">
+                    <!-- User profile picture with edit capability -->
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=200" alt="Alex Chen Profile" class="h-24 w-24 rounded-full object-cover">
+                </div>
+                <div class="flex-1">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <h2 class="text-2xl font-bold text-gray-900" data-bind="user.name">Alex Chen</h2>
+                            <p class="text-gray-600" data-bind="user.title">Computer Science Student, MIT</p>
+                            <p class="text-sm text-gray-500" data-bind="user.year">Junior • Class of 2025</p>
+                        </div>
+                        <button class="bg-primary-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-primary-700 transition duration-200" data-event="click:editProfile">
+                            Edit Profile
+                        </button>
+                    </div>
+                    
+                    <p class="text-gray-700 mb-4" data-bind="user.bio">
+                        Passionate about machine learning and sustainable technology. Currently working on AI applications for environmental monitoring. 
+                        Always excited to collaborate on innovative projects and mentor fellow students.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <!-- @MAP: user.skills.map(skill => ( -->
+                        <span class="bg-primary-50 text-primary-700 px-3 py-1 rounded-full text-sm font-medium" data-bind="skill" data-mock="true">Python</span>
+                        <span class="bg-primary-50 text-primary-700 px-3 py-1 rounded-full text-sm font-medium" data-bind="skill" data-mock="true">Machine Learning</span>
+                        <span class="bg-primary-50 text-primary-700 px-3 py-1 rounded-full text-sm font-medium" data-bind="skill" data-mock="true">React</span>
+                        <span class="bg-primary-50 text-primary-700 px-3 py-1 rounded-full text-sm font-medium" data-bind="skill" data-mock="true">Data Science</span>
+                        <span class="bg-primary-50 text-primary-700 px-3 py-1 rounded-full text-sm font-medium" data-bind="skill" data-mock="true">Node.js</span>
+                        <!-- @END_MAP )) -->
+                    </div>
+                    
+                    <div class="flex items-center space-x-6 text-sm text-gray-600">
+                        <span class="flex items-center">
+                            <svg class="h-4 w-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                            </svg>
+                            <span data-bind="user.location">Cambridge, MA</span>
+                        </span>
+                        <span class="flex items-center">
+                            <svg class="h-4 w-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                            <span data-bind="user.connections">156 connections</span>
+                        </span>
+                        <span class="flex items-center">
+                            <svg class="h-4 w-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            <span data-bind="user.joined">Joined March 2024</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Subscription CTA -->
+        <section class="mt-12">
+            <div class="bg-gradient-to-r from-accent-600 to-primary-600 rounded-2xl p-8 text-white">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h3 class="text-2xl font-bold mb-2">Upgrade to Campus Member</h3>
+                        <p class="text-accent-50 mb-4">Unlock premium features, advanced networking tools, and exclusive company partnerships.</p>
+                        <ul class="text-sm text-accent-50 space-y-1">
+                            <li>• Priority project visibility</li>
+                            <li>• Advanced skill matching</li>
+                            <li>• Direct company recruitment</li>
+                            <li>• Premium badge collection</li>
+                        </ul>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold mb-2">₹299</div>
+                        <div class="text-accent-50 text-sm mb-4">per month</div>
+                        <button class="bg-white text-accent-600 px-6 py-3 rounded-lg font-semibold hover:bg-gray-50 transition duration-200" data-event="click:showSubscriptionModal" data-implementation="Should open subscription payment modal with UPI integration">
+                            Upgrade Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- @END_COMPONENT: MainContent -->
+
+    <!-- @COMPONENT: SubscriptionModal [UPI payment integration modal] -->
+    <!-- @STATE: showSubscriptionModal:boolean = false -->
+    <div id="subscriptionModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden" data-implementation="Should be controlled by React state">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-xl max-w-md w-full p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-xl font-bold text-gray-900">Upgrade to Campus Member</h3>
+                    <button class="text-gray-400 hover:text-gray-600" data-event="click:closeSubscriptionModal">
+                        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+                
+                <div class="text-center mb-6">
+                    <div class="text-3xl font-bold text-primary-600 mb-2">₹299</div>
+                    <div class="text-gray-600">per month</div>
+                </div>
+                
+                <div class="space-y-4 mb-6">
+                    <h4 class="font-semibold text-gray-900">Premium Features:</h4>
+                    <ul class="text-sm text-gray-600 space-y-2">
+                        <li class="flex items-center">
+                            <svg class="h-4 w-4 text-secondary-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            Priority project visibility
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="h-4 w-4 text-secondary-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            Advanced skill matching
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="h-4 w-4 text-secondary-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            Direct company recruitment
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="h-4 w-4 text-secondary-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            Premium badge collection
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="border-t pt-6">
+                    <h4 class="font-semibold text-gray-900 mb-4">Pay with UPI</h4>
+                    <div class="space-y-3">
+                        <input type="text" placeholder="Enter UPI ID (e.g., alex@paytm)" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-primary-500 focus:border-transparent" data-implementation="Should validate UPI ID format">
+                        <button class="w-full bg-primary-600 text-white py-3 rounded-lg font-semibold hover:bg-primary-700 transition duration-200" data-event="click:processUPIPayment" data-implementation="Should integrate with UPI payment gateway">
+                            Pay ₹299 via UPI
+                        </button>
+                    </div>
+                    
+                    <div class="mt-4 text-center">
+                        <p class="text-xs text-gray-500">Secure payment powered by UPI</p>
+                        <div class="flex justify-center items-center space-x-2 mt-2">
+                            <span class="text-xs text-gray-400">Supported:</span>
+                            <span class="text-xs bg-gray-100 px-2 py-1 rounded">PayTM</span>
+                            <span class="text-xs bg-gray-100 px-2 py-1 rounded">GPay</span>
+                            <span class="text-xs bg-gray-100 px-2 py-1 rounded">PhonePe</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: SubscriptionModal -->
+
+    <script>
+        // Basic interactivity for demo purposes - no actual business logic
+        (function() {
+            // TODO: Implement real React state management
+            
+            // Mock subscription modal functionality
+            document.addEventListener('click', function(e) {
+                if (e.target.closest('[data-event*="showSubscriptionModal"]')) {
+                    document.getElementById('subscriptionModal').classList.remove('hidden');
+                }
+                
+                if (e.target.closest('[data-event*="closeSubscriptionModal"]')) {
+                    document.getElementById('subscriptionModal').classList.add('hidden');
+                }
+                
+                // TODO: Implement actual UPI payment processing
+                if (e.target.closest('[data-event*="processUPIPayment"]')) {
+                    alert('UPI payment processing would be integrated here');
+                }
+            });
+
+            // Close modal on outside click
+            document.getElementById('subscriptionModal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.add('hidden');
+                }
+            });
+        })();
+    </script>
+</body>
+</html>

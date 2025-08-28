@@ -1,13 +1,19 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { setupAuth, isAuthenticated } from "./replitAuth";
-import { insertProjectSchema, insertStudyGroupSchema, insertMessageSchema, insertProjectCommentSchema } from "@shared/schema";
+import { isAuthenticated } from "./authMiddleware"; // Import the new isAuthenticated middleware
+import { insertProjectSchema, insertStudyGroupSchema, insertMessageSchema, insertProjectCommentSchema, insertUserSchema } from "@shared/schema";
 import { z } from "zod";
+
+// Dummy isAuthenticated middleware for local development
+// const isAuthenticated = (req: any, res: any, next: any) => {
+//   req.user = { claims: { sub: "local-dev-user" } }; // Assign a dummy user ID
+//   next();
+// };
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Auth middleware
-  await setupAuth(app);
+  // No explicit setup needed here, as middleware is used per route
 
   // Auth routes
   app.get('/api/auth/user', isAuthenticated, async (req: any, res) => {
@@ -21,20 +27,48 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  app.post('/api/auth/sync-user', isAuthenticated, async (req: any, res) => {
+    try {
+      const { id, email, firstName, lastName, profileImageUrl } = req.body;
+      const userData = {
+        id,
+        email,
+        firstName,
+        lastName,
+        profileImageUrl,
+      };
+      // Validate and upsert user data
+      const parsedUserData = insertUserSchema.parse(userData);
+      const user = await storage.upsertUser(parsedUserData);
+      res.status(200).json(user);
+    } catch (error) {
+      console.error("Error syncing user:", error);
+      res.status(500).json({ message: "Failed to sync user" });
+    }
+  });
+
   // User routes
   app.put('/api/users/profile', isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
+      console.log("PUT /api/users/profile - Incoming request body:", req.body);
+      console.log("PUT /api/users/profile - req.user:", req.user);
       const updateSchema = z.object({
+        firstName: z.string().optional(),
+        lastName: z.string().optional(),
         college: z.string().optional(),
         year: z.string().optional(),
         major: z.string().optional(),
         bio: z.string().optional(),
         skills: z.array(z.string()).optional(),
         location: z.string().optional(),
+        profileImageUrl: z.string().optional(),
+        interests: z.array(z.string()).optional(),
+        experience: z.string().optional(),
       });
       
       const updates = updateSchema.parse(req.body);
+      console.log("PUT /api/users/profile - Parsed updates:", updates);
       const user = await storage.updateUserProfile(userId, updates);
       res.json(user);
     } catch (error) {
@@ -65,6 +99,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error fetching user stats:", error);
       res.status(500).json({ message: "Failed to fetch user stats" });
+    }
+  });
+
+  app.get('/api/users/:id/projects', isAuthenticated, async (req, res) => {
+    try {
+      const userId = req.params.id;
+      const projects = await storage.getUserProjects(userId);
+      res.json(projects);
+    } catch (error) {
+      console.error("Error fetching user projects:", error);
+      res.status(500).json({ message: "Failed to fetch user projects" });
     }
   });
 
